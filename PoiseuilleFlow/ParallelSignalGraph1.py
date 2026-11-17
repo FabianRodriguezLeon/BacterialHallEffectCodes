@@ -6,6 +6,8 @@ Created on Wed Sep  2 01:35:00 2026
 @author: Fabian Rodriguez-Leon
 """
 
+#This code generate the plots of the bacterial density and current for both Poiseuille flow and chemical signal along x-direction
+
 #####
 import os
 os.environ["PATH"] += os.pathsep + "/Library/TeX/texbin" #Needs Tex environment for format
