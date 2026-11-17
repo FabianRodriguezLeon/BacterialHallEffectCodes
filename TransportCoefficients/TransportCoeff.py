@@ -43,8 +43,7 @@ def c_mn1(m,n,tau):
     result = nu_0*tau*b_mn(m,n) + m*delta_mn
     return result
 
-#Sources
-
+#Source terms
 def h_n(n, tau):
     delta_1n = 1 if n == 1 else 0
     return - ((nu_0 * tau)**2) * b * delta_1n
@@ -54,8 +53,13 @@ def g_n(n, tau):
     return -((nu_0 * tau)**2 )* delta_0n
 
 
+#Define the memory regimes. In this case we consider
+# short memory (0.1s), moderate memory (1s), and long memory (10s)
 taus = [0.1, 1, 10]
+
+#Define the range of the vorticity magnitude 
 w = np.linspace(0, 15, 500)
+
 dic_upara = {}
 dic_uperp = {}
 dic_uomega = {}
@@ -64,64 +68,49 @@ dic_Dperp = {}
 dic_Domega = {}
 for tau in taus:
 
-    N = 10
+    N = 10 #Define the truncation of the linear system (we utilized N = 10 for all plots)
+
+    #Construct the matrix elements based on the above analytical expresions
     C = np.array([[c_mn1(m, n, tau) for n in range(N)]
-                                 for m in range(N)])
+                                 for m in range(N)]) 
 
     h = np.array([h_n(n, tau) for n in range(N)])
     g = np.array([g_n(n, tau) for n in range(N)])
 
-    P0 = np.zeros_like(w)
-    P1 = np.zeros_like(w)
-
-    R0 = np.zeros_like(w)
-    R1 = np.zeros_like(w)
-
-    O0 = np.zeros_like(w)
-    O1 = np.zeros_like(w)
-
-    Q0 = np.zeros_like(w)
-    Q1 = np.zeros_like(w)
-
-    S0 = np.zeros_like(w)
-    S1 = np.zeros_like(w)
-
-    T0 = np.zeros_like(w)
-    T1 = np.zeros_like(w)
-
-
-    for i, wi in enumerate(w):
-        hattau = nu_0 * tau
-
-        A = C @ C + (wi*tau)**2 * np.eye(N)  
+    #Dimensionless memory parameter
+    hattau = nu_0 * tau
     
+    C2 = C@C
+    I = np.eye(N)
+    
+    for i, wi in enumerate(w):
+        
+        #Define the Hermitian A matrix
+        A = C2 + (wi*tau)**2 * I  
+        
+        #Solve for each coefficient arragement
         P = np.linalg.solve(A, g)
         R = np.linalg.solve(A, h)
-
         O = C @ P / hattau
         Q = C @ R / hattau
         S = hattau*np.linalg.solve(C, P)
         T = hattau*np.linalg.solve(C, R)
 
-        P0[i] = P[0]
-        P1[i] = P[1]
-
-        R0[i] = R[0]
-        R1[i] = R[1]
+    #Select the relevant contributions
     
-        O0[i] = O[0]
-        O1[i] = O[1]
-    
-        Q0[i] = Q[0]
-        Q1[i] = Q[1]
-    
-        S0[i] = S[0]
-        S1[i] = S[1]
-    
-        T0[i] = T[0]
-        T1[i] = T[1]
+    #Parallel to the signals
+        P0 = P[0]
+        R0 = R[0]
+    #Perpendicular to the signals
+        O0 = O[0]
+        Q0 = Q[0]
         
-         
+    #Along the rotation axis
+        S0 = S[0]
+        T0 = T[0]
+   
+        
+    #Define the transport coefficients     
     D_para = -O0*(V**2)/(d*nu_0) 
     dic_Dpara[tau] = D_para
     
@@ -139,6 +128,9 @@ for tau in taus:
 
     mu_omega = (V**2)/(d*nu_0**2 *hattau ) *T0*w*w
     dic_uomega[tau] = mu_omega*tau**(0.5) / (V*nu_0**(0.5))
+    
+    #The reescaling factor tau**(0.5) for the mobilities is set such that the reescaled mobilities have comparable 
+    #values in the figure. 
     
 
 ##########################################################################    
