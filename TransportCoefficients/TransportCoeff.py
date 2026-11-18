@@ -6,13 +6,11 @@ Created on Tue Jul 14 17:29:58 2026
 @author: Fabian Rodriguez-Leon
 """
 
+
 import numpy as np
 import scienceplots
 import matplotlib.pyplot as plt
-import scipy as sp
-
 import matplotlib.ticker as ticker
-
 
 from scipy.special import factorial, hermite
 from scipy.integrate import quad
@@ -28,6 +26,9 @@ d = 3 #Dimension
 
 lp = 1 #Note that the lp value is not relevant for the preceding plots
 
+#Define the memory regimes. In this case we consider
+# short memory (0.1s), moderate memory (1s), and long memory (10s)
+taus = [0.1, 1, 10]
 
 # b_mn for the linear case
 def b_mn(m,n):
@@ -53,40 +54,43 @@ def g_n(n, tau):
     return -((nu_0 * tau)**2 )* delta_0n
 
 
-#Define the memory regimes. In this case we consider
-# short memory (0.1s), moderate memory (1s), and long memory (10s)
-taus = [0.1, 1, 10]
-
 #Define the range of the vorticity magnitude 
 w = np.linspace(0, 15, 500)
 
-dic_upara = {}
-dic_uperp = {}
-dic_uomega = {}
-dic_Dpara = {}
-dic_Dperp = {}
-dic_Domega = {}
+
+#Dictionaries for transport coefficient values as function of vorticity (w). Each key correspond
+#to a diferent memory regime (tau)
+mu_para = {}
+mu_perp = {}
+mu_omega = {}
+D_para = {}
+D_perp = {}
+D_omega = {}
 for tau in taus:
 
     N = 10 #Define the truncation of the linear system (we utilized N = 10 for all plots)
 
     #Construct the matrix elements based on the above analytical expresions
-    C = np.array([[c_mn1(m, n, tau) for n in range(N)]
-                                 for m in range(N)]) 
-
+    C = np.array([[c_mn1(m, n, tau) for n in range(N)] for m in range(N)]) 
     h = np.array([h_n(n, tau) for n in range(N)])
     g = np.array([g_n(n, tau) for n in range(N)])
 
     #Dimensionless memory parameter
     hattau = nu_0 * tau
-    
-    C2 = C@C
+    CC = C@C
     I = np.eye(N)
+    
+    P0 = np.zeros_like(w)
+    R0 = np.zeros_like(w)
+    O0 = np.zeros_like(w)
+    Q0 = np.zeros_like(w)
+    S0 = np.zeros_like(w)
+    T0 = np.zeros_like(w)
     
     for i, wi in enumerate(w):
         
         #Define the Hermitian A matrix
-        A = C2 + (wi*tau)**2 * I  
+        A = CC + (wi*tau)**2 * I  
         
         #Solve for each coefficient arragement
         P = np.linalg.solve(A, g)
@@ -99,38 +103,33 @@ for tau in taus:
     #Select the relevant contributions
     
     #Parallel to the signals
-        P0 = P[0]
-        R0 = R[0]
+        P0[i] = P[0]
+        R0[i] = R[0]
     #Perpendicular to the signals
-        O0 = O[0]
-        Q0 = Q[0]
+        O0[i] = O[0]
+        Q0[i] = Q[0]
         
     #Along the rotation axis
-        S0 = S[0]
-        T0 = T[0]
-   
+        S0[i] = S[0]
+        T0[i] = T[0]
         
-    #Define the transport coefficients     
-    D_para = -O0*(V**2)/(d*nu_0) 
-    dic_Dpara[tau] = D_para
+ #Define the transport coefficients
+    #Diffusions
+    D_para[tau] = -O0*(V**2)/(d*nu_0) 
+    D_perp[tau] = -P0*(V**2)/(d*nu_0**2)*w
+    D_omega[tau] = -S0*(V**2)/(d*nu_0**3)*w**2
     
-    D_perp = -P0*(V**2)/(d*nu_0**2)*w
-    dic_Dperp[tau] = D_perp
+
+    #Introduce the reescaling factor tau**(0.5) for the mobilities 
+    #such that the reescaled mobilities have comparable values in the figure. 
+    factor = tau**(0.5)/(V*nu_0**(0.5))
+
+    #Mobilities
+    mu_para[tau] = factor*Q0*(V**2)/(d*hattau)
+    mu_perp[tau] = factor*(V**2)/(d*nu_0*hattau)*R0*w
+    mu_omega[tau] = factor*(V**2)/(d*nu_0**2 *hattau )*T0*w**2
     
-    D_omega = -S0*(V**2)/(d*nu_0**3)*w*w
-    dic_Domega[tau] = D_omega
-
-    mu_para = Q0*(V**2)/(d*hattau)
-    dic_upara[tau] = mu_para/(V*nu_0**(0.5))*tau**(0.5)
-
-    mu_perp = (V**2)/(d*nu_0*hattau)*R0*w
-    dic_uperp[tau] = mu_perp*tau**(0.5) / (V*nu_0**(0.5))
-
-    mu_omega = (V**2)/(d*nu_0**2 *hattau ) *T0*w*w
-    dic_uomega[tau] = mu_omega*tau**(0.5) / (V*nu_0**(0.5))
-    
-    #The reescaling factor tau**(0.5) for the mobilities is set such that the reescaled mobilities have comparable 
-    #values in the figure. 
+ 
     
 
 ##########################################################################    
@@ -182,14 +181,14 @@ def plot_panel(ax, data_dict, ylabel):
     ax.margins(x=0)
 
 #Mobilities
-plot_panel(ax_mu_para,  dic_upara,  r'$\hat{\mu}_{\parallel}$')
-plot_panel(ax_mu_perp,  dic_uperp,  r'$\hat{\mu}_{\perp}$')
-plot_panel(ax_mu_omega, dic_uomega, r'$\hat{\mu}_{\Omega}$')
+plot_panel(ax_mu_para,  mu_para,  r'$\hat{\mu}_{\parallel}$')
+plot_panel(ax_mu_perp,  mu_perp,  r'$\hat{\mu}_{\perp}$')
+plot_panel(ax_mu_omega, mu_omega, r'$\hat{\mu}_{\Omega}$')
 
 #Diffusions
-plot_panel(ax_D_para,  dic_Dpara,  r'$\hat{D}_{\parallel}$')
-plot_panel(ax_D_perp,  dic_Dperp,  r'$\hat{D}_{\perp}$')
-plot_panel(ax_D_omega, dic_Domega, r'$\hat{D}_{\Omega}$')
+plot_panel(ax_D_para,  D_para,  r'$\hat{D}_{\parallel}$')
+plot_panel(ax_D_perp,  D_perp,  r'$\hat{D}_{\perp}$')
+plot_panel(ax_D_omega, D_omega, r'$\hat{D}_{\Omega}$')
 
 for ax in axes[1]:
     ax.set_xlabel(r'$\Omega/\nu_0$')   
