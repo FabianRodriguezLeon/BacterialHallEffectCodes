@@ -1,0 +1,182 @@
+\documentclass[11pt, oneside]{article}   	% use "amsart" instead of "article" for AMSLaTeX format
+\usepackage{geometry}      
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}          		% See geometry.pdf to learn the layout options. There are lots.
+\geometry{letterpaper}                   		% ... or a4paper or a5paper or ... 
+%\geometry{landscape}                		% Activate for rotated page geometry
+%\usepackage[parfill]{parskip}    		% Activate to begin paragraphs with an empty line\usepackage{graphicx}				% Use pdf, png, jpg, or eps§ with pdflatex; use eps in DVI mode
+								% TeX will automatically convert eps --> pdf in pdflatex
+								
+%\usepackage{{Gratzer-Color-Scheme}	% Active to color theorems red and lemmas blue
+	
+\usepackage{newtxtext} 
+\usepackage{graphicx}
+\usepackage{amssymb}
+\usepackage{physics}
+\usepackage{subcaption}
+\usepackage{authblk} 
+\usepackage{cancel} % Cancelar expresiones
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\usepackage{upgreek}
+\usepackage{indentfirst}      % Fuerza sangría 	
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\hypersetup{
+    colorlinks=true,       
+    linkcolor=blue,        
+    citecolor=blue,        
+    urlcolor=blue          
+}
+
+
+
+%Comandos particulares
+\newcommand{\bd}[1]{\boldsymbol{#1}} 
+\newcommand{\bdh}[1]{\bd{\hat{\mathrm{#1}}}} % Vectores unitarios
+\newcommand{\bdv}[1]{\bd{\mathrm{#1}}} % Vectores normales
+
+%Configuracion secciones
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thesubsection}{\thesection.\roman{subsection}}
+
+
+%Las referencias están aquí
+\usepackage[backend=biber, style=numeric-comp, sorting=none]{biblatex} 
+\addbibresource{referencias.bib}
+
+%Tíitulo
+\title{\Large Pseudo-Hall effect in bacterial chemotaxis }
+\author[1]{Fabián Rodríguez-León}
+\author[2]{Manuel Mayo}
+\author[1]{Rodrigo Soto}
+\affil[1]{\textit{Departamento de Física, Facultad de Ciencias Físicas y Matemáticas, Universidad de Chile, Avenida Blanco Encalada 2008, Santiago, Chile}
+}
+\affil[2]{\textit{Física Teórica, Universidad de Sevilla, Apartado de Correos 1065, E-41080 Sevilla, Spain}
+}
+
+\date{\small (\today)} 						% Activate to display a given date or no date
+
+
+\begin{document}
+\maketitle
+
+\section{Transport Coefficients}
+The following unknowns functions were calculated truncating the linear set up to $N = 1$. Unknowns for the diffusion coefficients:
+\begin{subequations}
+\begin{align}
+O_{0} = \frac{- \Omega^{2} \nu_{0}^{2} \tau^{2} e^{\frac{\lambda^{2}}{2}} - \lambda^{2} \nu_{0}^{4} \tau^{2} e^{\frac{3 \lambda^{2}}{2}} - \lambda^{2} \nu_{0}^{3} \tau e^{\lambda^{2}} - \nu_{0}^{4} \tau^{2} e^{\frac{3 \lambda^{2}}{2}} - 2 \nu_{0}^{3} \tau e^{\lambda^{2}} - \nu_{0}^{2} e^{\frac{\lambda^{2}}{2}}}{\Delta},
+\end{align}
+\begin{align}
+O_{1} = \frac{- \Omega^{2} \lambda \nu_{0}^{2} \tau^{2} e^{\frac{\lambda^{2}}{2}} + \lambda \nu_{0}^{4} \tau^{2} e^{\frac{3 \lambda^{2}}{2}} + \lambda \nu_{0}^{3} \tau e^{\lambda^{2}}}{\Delta},
+\end{align}
+
+\begin{align}
+P_{0} = \frac{- \Omega^{2} \nu_{0}^{2} \tau^{2} - \lambda^{4} \nu_{0}^{4} \tau^{2} e^{\lambda^{2}} - 3 \lambda^{2} \nu_{0}^{4} \tau^{2} e^{\lambda^{2}} - 2 \lambda^{2} \nu_{0}^{3} \tau e^{\frac{\lambda^{2}}{2}} - \nu_{0}^{4} \tau^{2} e^{\lambda^{2}} - 2 \nu_{0}^{3} \tau e^{\frac{\lambda^{2}}{2}} - \nu_{0}^{2}}{\Delta},
+\end{align}
+
+\begin{align}
+P_{1} = \frac{\lambda^{3} \nu_{0}^{4} \tau^{2} e^{\lambda^{2}} + 2 \lambda \nu_{0}^{4} \tau^{2} e^{\lambda^{2}} + \lambda \nu_{0}^{3} \tau e^{\frac{\lambda^{2}}{2}}}{\Delta},
+\end{align}
+
+\begin{multline}
+S_{0} = \frac{1}{\delta \Delta} \left[- \Omega^{2} \lambda^{2} \nu_{0}^{3} \tau^{3} e^{\frac{\lambda^{2}}{2}} - \Omega^{2} \nu_{0}^{3} \tau^{3} e^{\frac{\lambda^{2}}{2}} - \Omega^{2} \nu_{0}^{2} \tau^{2} - \lambda^{6} \nu_{0}^{5} \tau^{3} e^{\frac{3 \lambda^{2}}{2}} - 5 \lambda^{4} \nu_{0}^{5} \tau^{3} e^{\frac{3 \lambda^{2}}{2}} \right] \\ \frac{1}{\delta \Delta}\left[ - 3 \lambda^{4} \nu_{0}^{4} \tau^{2} e^{\lambda^{2}} - 6 \lambda^{2} \nu_{0}^{5} \tau^{3} e^{\frac{3 \lambda^{2}}{2}} - 8 \lambda^{2} \nu_{0}^{4} \tau^{2} e^{\lambda^{2}} - 3 \lambda^{2} \nu_{0}^{3} \tau e^{\frac{\lambda^{2}}{2}} - \nu_{0}^{5} \tau^{3} e^{\frac{3 \lambda^{2}}{2}} - 3 \nu_{0}^{4} \tau^{2} e^{\lambda^{2}} - 3 \nu_{0}^{3} \tau e^{\frac{\lambda^{2}}{2}} - \nu_{0}^{2}\right],
+\end{multline}
+
+\begin{align}
+S_{1} = \frac{\Omega^{2} \lambda \nu_{0}^{3} \tau^{3} + \lambda^{5} \nu_{0}^{5} \tau^{3} e^{\lambda^{2}} + 4 \lambda^{3} \nu_{0}^{5} \tau^{3} e^{\lambda^{2}} + 2 \lambda^{3} \nu_{0}^{4} \tau^{2} e^{\frac{\lambda^{2}}{2}} + 3 \lambda \nu_{0}^{5} \tau^{3} e^{\lambda^{2}} + 3 \lambda \nu_{0}^{4} \tau^{2} e^{\frac{\lambda^{2}}{2}} + \lambda \nu_{0}^{3} \tau}{\delta \Delta}.
+\end{align}
+\end{subequations}
+
+Unknowns for the chemotactic mobilities:
+\begin{subequations}
+\begin{align}
+Q_{0} = \frac{- \Omega^{2} b \lambda \nu_{0}^{2} \tau^{2} e^{\frac{\lambda^{2}}{2}} + b \lambda \nu_{0}^{4} \tau^{2} e^{\frac{3 \lambda^{2}}{2}} + b \lambda \nu_{0}^{3} \tau e^{\lambda^{2}}}{\Delta},
+\end{align}
+
+\begin{align}
+Q_{1} = \frac{- \Omega^{2} b \lambda^{2} \nu_{0}^{2} \tau^{2} e^{\frac{\lambda^{2}}{2}} - \Omega^{2} b \nu_{0}^{2} \tau^{2} e^{\frac{\lambda^{2}}{2}} - \Omega^{2} b \nu_{0} \tau - b \nu_{0}^{4} \tau^{2} e^{\frac{3 \lambda^{2}}{2}} - b \nu_{0}^{3} \tau e^{\lambda^{2}}}{\Delta},
+\end{align}
+
+\begin{align}
+R_{0} = \frac{b \lambda^{3} \nu_{0}^{4} \tau^{2} e^{\lambda^{2}} + 2 b \lambda \nu_{0}^{4} \tau^{2} e^{\lambda^{2}} + b \lambda \nu_{0}^{3} \tau e^{\frac{\lambda^{2}}{2}}}{\Delta},
+\end{align}
+
+\begin{align}
+R_{1} = \frac{- \Omega^{2} b \nu_{0}^{2} \tau^{2} - b \lambda^{2} \nu_{0}^{4} \tau^{2} e^{\lambda^{2}} - b \nu_{0}^{4} \tau^{2} e^{\lambda^{2}}}{\Delta},
+\end{align}
+
+\begin{multline}
+T_{0} = \frac{1}{\delta \Delta}\left[\Omega^{2} b \lambda \nu_{0}^{3} \tau^{3} e^{\frac{\lambda^{2}}{2}} + b \lambda^{5} \nu_{0}^{5} \tau^{3} e^{\frac{3 \lambda^{2}}{2}} + 4 b \lambda^{3} \nu_{0}^{5} \tau^{3} e^{\frac{3 \lambda^{2}}{2}} + 2 b \lambda^{3} \nu_{0}^{4} \tau^{2} e^{\lambda^{2}}\right] \\ + \frac{1}{\delta \Delta}\left[ 3 b \lambda \nu_{0}^{5} \tau^{3} e^{\frac{3 \lambda^{2}}{2}} + 3 b \lambda \nu_{0}^{4} \tau^{2} e^{\lambda^{2}} + b \lambda \nu_{0}^{3} \tau e^{\frac{\lambda^{2}}{2}}\right],
+\end{multline}
+
+\begin{align}
+T_{1} = \frac{- \Omega^{2} b \nu_{0}^{3} \tau^{3} - b \lambda^{4} \nu_{0}^{5} \tau^{3} e^{\lambda^{2}} - 3 b \lambda^{2} \nu_{0}^{5} \tau^{3} e^{\lambda^{2}} - b \lambda^{2} \nu_{0}^{4} \tau^{2} e^{\frac{\lambda^{2}}{2}} - b \nu_{0}^{5} \tau^{3} e^{\lambda^{2}}}{\delta \Delta}.
+\end{align}
+\end{subequations}
+The common denominators are 
+\begin{multline}
+    \Delta =  \tau^{2}\Omega^{4} + \Omega^{2} + 2\nu_0 \tau e^{\lambda^2/2} \left(\lambda^2 + 1 \right)  \Omega^2 + \nu_0^{4} \tau^2 e^{2\lambda^2}  + 2\nu_{0}^{3} \tau e^{3\lambda^{2}/2}  
+    + \nu_{0}^{2}e^{\lambda^2} \left[\left(\lambda^{4} + 4\lambda^{2} + 2 \right)\tau^{2}\Omega^{2} + 1\right],
+\end{multline}
+and
+\begin{align}
+    \delta = \nu_0 \tau e^{\lambda^2/2} + 1. 
+\end{align}
+The coefficients of interest can be compacted as follows:
+\begin{align}
+O_{0} = -\frac{\left(\nu_{0}^{2}\tau^{2}e^{\lambda^{2}/2} \right)\Omega^{2} + \nu_{0}^{2} e^{\lambda^{2}/2} \left[ \nu_{0}^{2}\tau^{2} e^{3\lambda^{2}/2} \left(\lambda^{4} + \lambda^{2} \right) + \nu_{0}\tau e^{\lambda^{2}/2} + 1 \right]   }{\Delta},
+\end{align}
+
+\begin{align}
+Q_{0} = \frac{ b\lambda \nu_{0}^{2} e^{\lambda^{2}/2} \left( \nu_{0}^{2}\tau^{2} e^{\lambda^{2}} + \nu_{0} \tau e^{\lambda^{2}/2} - \Omega^{2}\tau^{2} \right) }{\Delta},
+\end{align}
+
+\begin{align}
+P_{0} = \frac{- \left( \nu_{0}\tau\right)^{2}\Omega^{2} - \lambda^{2}\nu_{0}^{4}\tau^{2} e^{\lambda^{2}} - \nu_{0}^{2} \left[\nu_{0}\tau e^{\lambda^{2}/2} \left( \lambda^{2} + 1\right) + 1  \right]  }{\Delta},
+\end{align}
+
+
+\begin{align}
+R_{0} = \frac{b\lambda \nu_{0}^{3} \tau e^{\lambda^{2}/2} \left[ \nu_{0} \tau e^{\lambda^{2}/2} \left( \lambda^{2} + 1 \right) + 1\right] }{\Delta},
+\end{align}
+\begin{multline}
+S_{0} = -\frac{\left(\nu_{0}\tau \right)^{2} \Omega^{2}}{\delta \Delta} \left[ \nu_{0}\tau e^{\lambda^{2}/2} \left(\lambda^{2} + 1\right) + 1 \right] \\  
+- \frac{\nu_{0}^{2}}{\delta \Delta}  \left[  \nu_{0}^{2} \tau^{2} e^{\lambda^{2}} \left( 3 \lambda^{4} + 8 \lambda^{2} + 3 \right)+ 3\nu_{0} \tau e^{\lambda^{2}/2} \left(\lambda^{2} + 1 \right) + \nu_{0}^{3} \tau^{3} e^{3\lambda^{2}/2}\left( (\lambda^{4} + 3\lambda^{2}) (\lambda^{2} + 2) + 1 \right) + 1  \right]
+\end{multline}
+
+\begin{multline}
+T_{0} = \frac{b\lambda \nu_{0}^{3} \tau^{3} e^{\lambda^{2}/2} \Omega^{2}}{\delta \Delta} + \frac{b \lambda \nu_{0}^{2} }{\delta \Delta}\left[  \nu_{0}^{2} \tau^{2} e^{\lambda^{2}} (2\lambda^{2} + 3) + \nu_{0}\tau  e^{\lambda^{2}/2 } + \nu_{0}^{3} \tau^{3} e^{3\lambda^{2}/2} \left( \lambda^{4} + 4\lambda^{2} + 3\right)  \right].
+\end{multline}
+Therefore, the transport coefficients are given by
+\begin{align}
+D_{\parallel} = \frac{\left(\nu_{0}^{2}\tau^{2}e^{\lambda^{2}/2} \right)V^{2} \Omega^{2}}{d\nu_0 \Delta} +  \frac{V^{2} \nu_{0}^{2} e^{\lambda^{2}/2} \left[ \nu_0^2 \tau^2 e^{\lambda^2} (\lambda^2 + 1) + \nu_0 \tau e^{\lambda^2/2}(\lambda^2 + 2) + 1 \right]  }{ d \nu_{0} \Delta},
+\end{align}
+
+\begin{align}
+\mu_{\parallel} = \frac{bV^{2}\nu_{0}^{2}\lambda e^{\lambda^{2}/2} \left( \nu_{0}^{2}\tau^{2} e^{\lambda^{2}} + \nu_{0} \tau e^{\lambda^{2}/2} - \Omega^{2}\tau^{2} \right) }{d \hat{\tau}\Delta},
+\end{align}
+
+\begin{align}
+D_{\perp} = \frac{\left( \nu_{0}\tau\right)^{2} V^{2}\Omega^{3} + \left[ \lambda^{2}\nu_{0}^{2}\tau^{2} e^{\lambda^{2}} +  \left(\nu_{0}\tau e^{\lambda^{2}/2} \left( \lambda^{2} + 1\right) + 1  \right)\right] V^{2}\nu_{0}^{2} \Omega }{d \nu_{0}^{2} \Delta},
+\end{align}
+
+\begin{align}
+\mu_{\perp} = \frac{b V^{2}\nu_{0}^{3} \tau \lambda  e^{\lambda^{2}/2} \left[ \nu_{0} \tau e^{\lambda^{2}/2} \left( \lambda^{2} + 1 \right) + 1\right] \Omega }{d \nu_{0} \hat{\tau}\Delta},
+\end{align}
+
+\begin{multline}
+D_{\Omega} = \frac{\left(\nu_{0}\tau \right)^{2} V^{2}\Omega^{4}}{d \nu_{0}^{3} \delta \Delta} \left[ \nu_{0}\tau e^{\lambda^{2}/2} \left(\lambda^{2} + 1\right) + 1 \right] \\  
+- \frac{V^{2} \nu_{0}^{2}\Omega^{2} }{ d \nu_{0}^{3} \delta \Delta}  \left[  \nu_{0}^{2} \tau^{2} e^{\lambda^{2}} \left( 3 \lambda^{4} + 8 \lambda^{2} + 3 \right)+ 3\nu_{0} \tau e^{\lambda^{2}/2} \left(\lambda^{2} + 1 \right) + \nu_{0}^{3} \tau^{3} e^{3\lambda^{2}/2}\left( (\lambda^{4} + 3\lambda^{2}) (\lambda^{2} + 2) + 1 \right) + 1  \right],
+\end{multline}
+
+\begin{multline}
+\mu_{\Omega} = \frac{bV^{2}\lambda \nu_{0}^{3} \tau^{3} e^{\lambda^{2}/2} \Omega^{4}}{d \nu_{0}^{2} \delta \Delta} + \frac{b V^{2} \lambda \nu_{0}^{2} \Omega^{2} }{d \nu_{0}^{2} \delta \Delta}\left[  \nu_{0}^{2} \tau^{2} e^{\lambda^{2}} (2\lambda^{2} + 3) + \nu_{0}\tau  e^{\lambda^{2}/2 } + \nu_{0}^{3} \tau^{3} e^{3\lambda^{2}/2} \left( \lambda^{4} + 4\lambda^{2} + 3\right)  \right].
+\end{multline}
+
+
+\vspace{1cm}
+\hline
+\setlength\bibhang{0pt} 
+\printbibliography
+
+\end{document}  
