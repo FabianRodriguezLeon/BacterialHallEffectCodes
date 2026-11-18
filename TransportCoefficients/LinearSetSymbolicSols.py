@@ -5,7 +5,7 @@ Created on Thu Jul 16 18:12:24 2026
 
 @author: Fabian Rodriguez Leon
 """
-
+#This code generates the symbolic expression for the linear system in the case of the linear model.
 import sympy as sp  
 from sympy.interactive import init_printing
 
