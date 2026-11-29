@@ -6,6 +6,8 @@ Created on Wed Sep  2 01:35:00 2026
 @author: Fabian Rodriguez-Leon
 """
 
+#This code generates the graph for signal an flow along the positive x axis
+
 #####
 import os
 os.environ["PATH"] += os.pathsep + "/Library/TeX/texbin" #Needs Tex environment for format
@@ -231,7 +233,7 @@ ax2.grid(False)
 ax2.margins(x=0)
 
 
-#Etiquetas (a), (b), (c), etc
+#Labels (a), (b), (c), etc
 labels_abc = string.ascii_lowercase
 for i, ax in enumerate(axes.flat):    
     ax.text(
