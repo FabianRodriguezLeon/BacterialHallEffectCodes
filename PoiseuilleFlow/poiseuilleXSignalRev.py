@@ -6,6 +6,8 @@ Created on Wed Sep  2 01:35:00 2026
 @author: fabianrodriguez
 """
 
+#This code generate the graph for flow along the positive x axis and ligand gradient reversed (l --> -l)
+
 import os
 os.environ["PATH"] += os.pathsep + "/Library/TeX/texbin"
 
