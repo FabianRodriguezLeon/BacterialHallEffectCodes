@@ -133,5 +133,12 @@ for um in u_maxs:
     for i in range(len(z_pos) - 1):
         if mu_vals[i] * mu_vals[i + 1] < 0:
             res = root_scalar(mu, args=(um,), bracket=[z_pos[i], z_pos[i + 1]], method="brentq")
+            
+            #Dimensionless critical positions
             z_crit = res.root
-            print(f"For um = {um:.3f}, z = ±{z_crit:.4f}")
+            
+            #Vorticity Threshold
+            omega_crit = omega(z_crit, um) #its units are 1/s
+            dimensionless_omega_crit = omega_crit / nu_0  #Dimensionless threshold
+            
+            print(f"u_max = {um:.3f} | z_crit = ±{z_crit:.4f} | Omega/nu_0 = {dimensionless_omega_crit:.4f}")
